@@ -51,10 +51,12 @@ describe("AiGateway", async () => {
     );
     spies.use(spyOn(di.Adapters.AI.AiClient, "request").mockResolvedValue(mocks.advice));
 
-    await bg.CorrelationStorage.run(mocks.correlationId, async () =>
-      expect(async () => gateway.query(prompt, mocks.EmotionsAlarmEntryContext)).toThrowError(
-        AiQuotaExceededError,
-      ),
+    await bg.CorrelationStorage.run(
+      mocks.correlationId,
+      async () =>
+        await expect(async () => gateway.query(prompt, mocks.EmotionsAlarmEntryContext)).toThrowError(
+          AiQuotaExceededError,
+        ),
     );
 
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericAiQuotaExceededEvent]);

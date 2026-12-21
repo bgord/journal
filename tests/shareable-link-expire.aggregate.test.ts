@@ -35,7 +35,9 @@ describe("ShareableLink.expire", async () => {
       deps,
     );
 
-    expect(async () => shareableLink.expire()).toThrow(Publishing.Invariants.ShareableLinkIsActive.error);
+    await expect(async () => shareableLink.expire()).toThrow(
+      Publishing.Invariants.ShareableLinkIsActive.error,
+    );
     expect(shareableLink.pullEvents()).toEqual([]);
   });
 

@@ -34,7 +34,7 @@ describe("ShareableLink.revoke", async () => {
       deps,
     );
 
-    expect(async () => shareableLink.revoke(mocks.userId)).toThrow(
+    await expect(async () => shareableLink.revoke(mocks.userId)).toThrow(
       Publishing.Invariants.ShareableLinkIsActive.error,
     );
     expect(shareableLink.pullEvents()).toEqual([]);
@@ -47,7 +47,7 @@ describe("ShareableLink.revoke", async () => {
       deps,
     );
 
-    expect(async () => shareableLink.revoke(mocks.userId)).toThrow(
+    await expect(async () => shareableLink.revoke(mocks.userId)).toThrow(
       Publishing.Invariants.ShareableLinkIsActive.error,
     );
     expect(shareableLink.pullEvents()).toEqual([]);
@@ -60,7 +60,7 @@ describe("ShareableLink.revoke", async () => {
       deps,
     );
 
-    expect(async () => shareableLink.revoke(mocks.anotherUserId)).toThrow(
+    await expect(async () => shareableLink.revoke(mocks.anotherUserId)).toThrow(
       Publishing.Invariants.RequesterOwnsShareableLink.error,
     );
     expect(shareableLink.pullEvents()).toEqual([]);
