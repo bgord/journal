@@ -3,7 +3,6 @@ import * as v from "valibot";
 import * as AI from "+ai";
 import * as VO from "+emotions/value-objects";
 
-// Stryker disable next-line StringLiteral
 export const SAVE_ALARM_ADVICE_COMMAND = "SAVE_ALARM_ADVICE_COMMAND";
 
 export const SaveAlarmAdviceCommand = v.object({

@@ -15,7 +15,6 @@ class InactivityAlarmScheduleFactory extends bg.Invariant<InactivityAlarmSchedul
     return hour.equals(sixPM);
   }
 
-  // Stryker disable next-line StringLiteral
   message = "inactivity.alarm.schedule";
   error = InactivityAlarmScheduleError;
   kind = bg.InvariantFailureKind.forbidden;

@@ -19,14 +19,12 @@ type Dependencies = {
 };
 
 export class TimeCapsuleEntryNotifier {
-  // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(
       SITUATION_LOGGED_EVENT,
       deps.EventHandler.handle(this.onSituationLoggedEvent.bind(this)),
     );
   }
-  // Stryker restore all
 
   async onSituationLoggedEvent(event: Emotions.Events.SituationLoggedEventType) {
     if (event.payload.origin !== EntryOriginOption.time_capsule) return;

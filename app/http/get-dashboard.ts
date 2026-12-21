@@ -1,4 +1,3 @@
-// Stryker disable all
 import type * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as Emotions from "+emotions";
@@ -96,4 +95,3 @@ export const GetDashboard =
 
     return Response.json(result);
   };
-// Stryker restore all

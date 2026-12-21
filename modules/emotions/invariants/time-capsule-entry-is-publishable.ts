@@ -16,7 +16,6 @@ class TimeCapsuleEntryIsPublishableFactory extends bg.Invariant<TimeCapsuleEntry
     return config.now.isAfterOrEqual(tools.Timestamp.fromValueSafe(config.scheduledFor));
   }
 
-  // Stryker disable next-line StringLiteral
   message = "time.capsule.entry.is.publishable";
   error = TimeCapsuleEntryIsPublishableError;
   kind = bg.InvariantFailureKind.forbidden;

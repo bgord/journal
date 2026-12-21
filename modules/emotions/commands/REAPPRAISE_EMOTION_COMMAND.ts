@@ -5,7 +5,6 @@ import * as Auth from "+auth";
 import * as Entities from "+emotions/entities";
 import * as VO from "+emotions/value-objects";
 
-// Stryker disable next-line StringLiteral
 export const REAPPRAISE_EMOTION_COMMAND = "REAPPRAISE_EMOTION_COMMAND";
 
 export const ReappraiseEmotionCommand = v.object({

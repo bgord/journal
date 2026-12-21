@@ -5,7 +5,6 @@ import * as Auth from "+auth";
 import * as Entities from "+emotions/entities";
 import * as VO from "+emotions/value-objects";
 
-// Stryker disable next-line StringLiteral
 export const SCHEDULE_TIME_CAPSULE_ENTRY_COMMAND = "SCHEDULE_TIME_CAPSULE_ENTRY_COMMAND";
 
 export const ScheduleTimeCapsuleEntryCommand = v.object({

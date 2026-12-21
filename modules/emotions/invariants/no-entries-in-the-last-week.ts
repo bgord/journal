@@ -17,7 +17,6 @@ class NoEntriesInTheLastWeekFactory extends bg.Invariant<NoEntriesInTheLastWeekC
     );
   }
 
-  // Stryker disable next-line StringLiteral
   message = "no.entries.in.the.last.week";
   error = NoEntriesInTheLastWeekError;
   kind = bg.InvariantFailureKind.forbidden;

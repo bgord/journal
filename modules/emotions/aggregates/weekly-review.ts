@@ -19,13 +19,11 @@ type Dependencies = {
 };
 
 export class WeeklyReview {
-  // Stryker disable all
   static readonly registry = new bg.EventValidatorRegistryAdapter<WeeklyReviewEventType>({
     [Events.WEEKLY_REVIEW_REQUESTED_EVENT]: Events.WeeklyReviewRequestedEvent,
     [Events.WEEKLY_REVIEW_COMPLETED_EVENT]: Events.WeeklyReviewCompletedEvent,
     [Events.WEEKLY_REVIEW_FAILED_EVENT]: Events.WeeklyReviewFailedEvent,
   });
-  // Stryker restore all
 
   readonly id: VO.WeeklyReviewIdType;
   private state?: { userId: Auth.VO.UserIdType; week: tools.Week };

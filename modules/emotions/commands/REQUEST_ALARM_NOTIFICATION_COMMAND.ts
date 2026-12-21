@@ -2,7 +2,6 @@ import * as bg from "@bgord/bun";
 import * as v from "valibot";
 import * as VO from "+emotions/value-objects";
 
-// Stryker disable next-line StringLiteral
 export const REQUEST_ALARM_NOTIFICATION_COMMAND = "REQUEST_ALARM_NOTIFICATION_COMMAND";
 
 export const RequestAlarmNotificationCommand = v.object({

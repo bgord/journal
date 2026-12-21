@@ -11,7 +11,6 @@ class AlarmAlreadyGeneratedFactory extends bg.Invariant<AlarmAlreadyGeneratedCon
     return config.status === AlarmStatusEnum.generated;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "alarm.already.generated";
   error = AlarmAlreadyGeneratedError;
   kind = bg.InvariantFailureKind.forbidden;

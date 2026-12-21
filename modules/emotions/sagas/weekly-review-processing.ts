@@ -42,7 +42,6 @@ type Dependencies = {
 };
 
 export class WeeklyReviewProcessing {
-  // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(
       WEEKLY_REVIEW_SKIPPED_EVENT,
@@ -57,7 +56,6 @@ export class WeeklyReviewProcessing {
       deps.EventHandler.handle(this.onWeeklyReviewCompletedEvent.bind(this)),
     );
   }
-  // Stryker restore all
 
   async onWeeklyReviewSkippedEvent(event: Emotions.Events.WeeklyReviewSkippedEventType) {
     const contact = await this.deps.UserContactOHQ.getPrimary(event.payload.userId);

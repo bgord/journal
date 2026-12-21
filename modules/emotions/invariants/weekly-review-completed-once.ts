@@ -11,7 +11,6 @@ class WeeklyReviewCompletedOnceFactory extends bg.Invariant<WeeklyReviewComplete
     return config.status === WeeklyReviewStatusEnum.requested;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "weekly.review.completed.once";
   error = WeeklyReviewCompletedOnceError;
   kind = bg.InvariantFailureKind.forbidden;

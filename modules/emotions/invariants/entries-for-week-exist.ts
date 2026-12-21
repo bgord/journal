@@ -11,7 +11,6 @@ class EntriesForWeekExistFactory extends bg.Invariant<EntriesForWeekExistConfigT
     return config.count > 0;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "entries.for.week.exist";
   error = EntriesForWeekExistError;
   kind = bg.InvariantFailureKind.forbidden;

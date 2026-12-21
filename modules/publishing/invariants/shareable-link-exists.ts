@@ -13,7 +13,6 @@ class ShareableLinkExistsFactory extends bg.Invariant<
     return config.shareableLink !== undefined;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "shareable.link.exists";
   error = ShareableLinkExistsError;
   kind = bg.InvariantFailureKind.not_found;

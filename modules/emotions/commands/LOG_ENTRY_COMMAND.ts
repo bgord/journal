@@ -4,7 +4,6 @@ import * as Auth from "+auth";
 import * as Entities from "+emotions/entities";
 import * as VO from "+emotions/value-objects";
 
-// Stryker disable next-line StringLiteral
 export const LOG_ENTRY_COMMAND = "LOG_ENTRY_COMMAND";
 
 export const LogEntryCommand = v.object({

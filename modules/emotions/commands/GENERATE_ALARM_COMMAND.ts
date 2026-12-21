@@ -3,7 +3,6 @@ import * as v from "valibot";
 import * as Auth from "+auth";
 import * as VO from "+emotions/value-objects";
 
-// Stryker disable next-line StringLiteral
 export const GENERATE_ALARM_COMMAND = "GENERATE_ALARM_COMMAND";
 
 export const GenerateAlarmCommand = v.object({

@@ -18,13 +18,11 @@ type Dependencies = {
 };
 
 export class ShareableLink {
-  // Stryker disable all
   static readonly registry = new bg.EventValidatorRegistryAdapter<ShareableLinkEventType>({
     [Events.SHAREABLE_LINK_CREATED_EVENT]: Events.ShareableLinkCreatedEvent,
     [Events.SHAREABLE_LINK_EXPIRED_EVENT]: Events.ShareableLinkExpiredEvent,
     [Events.SHAREABLE_LINK_REVOKED_EVENT]: Events.ShareableLinkRevokedEvent,
   });
-  // Stryker restore all
 
   readonly id: VO.ShareableLinkIdType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);

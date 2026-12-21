@@ -11,7 +11,6 @@ class AlarmIsCancellableFactory extends bg.Invariant<AlarmIsCancellableConfigTyp
     return ![AlarmStatusEnum.cancelled, AlarmStatusEnum.completed].includes(config.status);
   }
 
-  // Stryker disable next-line StringLiteral
   message = "alarm.is.cancellable";
   error = AlarmIsCancellableError;
   kind = bg.InvariantFailureKind.forbidden;

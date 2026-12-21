@@ -24,7 +24,6 @@ type Dependencies = {
 };
 
 export class EntryHistoryPublisher {
-  // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(
       SITUATION_LOGGED_EVENT,
@@ -42,7 +41,6 @@ export class EntryHistoryPublisher {
     );
     deps.EventBus.on(ENTRY_DELETED_EVENT, deps.EventHandler.handle(this.onEntryDeletedEvent.bind(this)));
   }
-  // Stryker restore all
 
   async onSituationLoggedEvent(event: Emotions.Events.SituationLoggedEventType) {
     await this.deps.HistoryWriter.populate({

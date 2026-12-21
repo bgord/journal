@@ -10,7 +10,6 @@ class AlarmExistsFactory extends bg.Invariant<AlarmExistsConfigType, AlarmExists
     return config.alarm !== undefined;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "alarm.exists";
   error = AlarmExistsError;
   kind = bg.InvariantFailureKind.not_found;

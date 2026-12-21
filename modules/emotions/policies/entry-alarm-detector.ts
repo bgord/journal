@@ -18,12 +18,10 @@ type Dependencies = {
 };
 
 export class EntryAlarmDetector {
-  // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(EMOTION_LOGGED_EVENT, deps.EventHandler.handle(this.detect.bind(this)));
     deps.EventBus.on(EMOTION_REAPPRAISED_EVENT, deps.EventHandler.handle(this.detect.bind(this)));
   }
-  // Stryker restore all
 
   async detect(event: Emotions.Events.EmotionLoggedEventType | Emotions.Events.EmotionReappraisedEventType) {
     const detection = EmotionAlarmDetector.detect({

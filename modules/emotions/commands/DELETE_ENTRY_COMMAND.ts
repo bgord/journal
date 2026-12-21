@@ -4,7 +4,6 @@ import * as v from "valibot";
 import * as Auth from "+auth";
 import * as VO from "+emotions/value-objects";
 
-// Stryker disable next-line StringLiteral
 export const DELETE_ENTRY_COMMAND = "DELETE_ENTRY_COMMAND";
 
 export const DeleteEntryCommand = v.object({

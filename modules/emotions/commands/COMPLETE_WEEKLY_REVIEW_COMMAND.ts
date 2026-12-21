@@ -4,7 +4,6 @@ import * as AI from "+ai";
 import * as Auth from "+auth";
 import * as VO from "+emotions/value-objects";
 
-// Stryker disable next-line StringLiteral
 export const COMPLETE_WEEKLY_REVIEW_COMMAND = "COMPLETE_WEEKLY_REVIEW_COMMAND";
 
 export const CompleteWeeklyReviewCommand = v.object({

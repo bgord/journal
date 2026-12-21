@@ -15,7 +15,6 @@ class WeeklyReviewScheduleFactory extends bg.Invariant<WeeklyReviewScheduleConfi
     return hour.equals(sixPM);
   }
 
-  // Stryker disable next-line StringLiteral
   message = "weekly.review.schedule";
   error = WeeklyReviewScheduleError;
   kind = bg.InvariantFailureKind.forbidden;

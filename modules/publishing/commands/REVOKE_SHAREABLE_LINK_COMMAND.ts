@@ -4,7 +4,6 @@ import * as v from "valibot";
 import * as Auth from "+auth";
 import * as VO from "+publishing/value-objects";
 
-// Stryker disable next-line StringLiteral
 export const REVOKE_SHAREABLE_LINK_COMMAND = "REVOKE_SHAREABLE_LINK_COMMAND";
 
 export const RevokeShareableLinkCommand = v.object({

@@ -11,16 +11,13 @@ type ShareableLinkExpirationTimePassedConfigType = {
 
 class ShareableLinkExpirationTimePassedFactory extends bg.Invariant<ShareableLinkExpirationTimePassedConfigType> {
   passes(config: ShareableLinkExpirationTimePassedConfigType) {
-    // Stryker disable all
     if (!config.createdAt) return false;
     if (!config.durationMs) return false;
-    // Stryker restore all
     return tools.Timestamp.fromValueSafe(config.createdAt)
       .add(tools.Duration.Ms(config.durationMs))
       .isBefore(config.now);
   }
 
-  // Stryker disable next-line StringLiteral
   message = "shareable.link.expiration.time.passed";
   error = ShareableLinkExpirationTimePassedError;
   kind = bg.InvariantFailureKind.forbidden;

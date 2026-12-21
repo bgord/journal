@@ -11,7 +11,6 @@ class AlarmNotificationRequestedFactory extends bg.Invariant<AlarmNotificationRe
     return config.status === AlarmStatusEnum.notification_requested;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "alarm.notification.requested";
   error = AlarmNotificationRequestedError;
   kind = bg.InvariantFailureKind.forbidden;
