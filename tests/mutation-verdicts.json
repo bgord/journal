@@ -2,7 +2,7 @@
   "schema_version": "1",
   "verdicts": [
     {
-      "review_key": "8ce292ef182cfb70",
+      "review_key": "d1eba4969db7ef31",
       "verdict": "equivalent",
       "note": "modules/ai/value-objects/quota-limit.ts - v.brand string is a type-level tag only, no runtime effect"
     },
@@ -87,7 +87,7 @@
       "note": "modules/emotions/commands/SCHEDULE_TIME_CAPSULE_ENTRY.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
     },
     {
-      "review_key": "209a25fda9462699",
+      "review_key": "8a6e90eb9149c6dc",
       "verdict": "equivalent",
       "note": "modules/emotions/invariants/alarm-advice-available.ts - advice is always set by the ALARM_ADVICE_SAVED_EVENT that moves status to advice_saved, so the advice !== undefined check is always true"
     },
@@ -97,27 +97,27 @@
       "note": "modules/emotions/invariants/entries-for-week-exist.ts - count is IntegerNonNegative, so > 0 and != 0 are identical"
     },
     {
-      "review_key": "6f4cd73b3d9172a0",
+      "review_key": "1c6d70153c110b47",
       "verdict": "equivalent",
       "note": "modules/emotions/invariants/entries-for-week-exist.ts - invariant is only evaluated via passes() (never enforce), so its message is never thrown or read"
     },
     {
-      "review_key": "e97b23a53b66c988",
+      "review_key": "a2740269518e139c",
       "verdict": "equivalent",
       "note": "modules/emotions/invariants/inactivity-alarm-schedule.ts - invariant is only evaluated via passes() (never enforce), so its message is never thrown or read"
     },
     {
-      "review_key": "eb26762d9a2cf961",
+      "review_key": "0863b1fff6155a80",
       "verdict": "equivalent",
       "note": "modules/emotions/invariants/no-entries-in-the-last-week.ts - invariant is only evaluated via passes() (never enforce), so its message is never thrown or read"
     },
     {
-      "review_key": "fe6576535aade8cf",
+      "review_key": "1d0470f4e558f939",
       "verdict": "equivalent",
       "note": "modules/emotions/invariants/time-capsule-entry-is-publishable.ts - invariant is only evaluated via passes() (never enforce), so its message is never thrown or read"
     },
     {
-      "review_key": "8b7c267b8c244715",
+      "review_key": "3480ac838c857e74",
       "verdict": "equivalent",
       "note": "modules/emotions/invariants/weekly-review-schedule.ts - invariant is only evaluated via passes() (never enforce), so its message is never thrown or read"
     },
