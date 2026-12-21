@@ -38,7 +38,7 @@ describe("Alarm.notify", async () => {
   test("AlarmAdviceAvailable - advice not saved yet", async () => {
     const alarm = Emotions.Aggregates.Alarm.build(mocks.alarmId, [mocks.GenericAlarmGeneratedEvent], deps);
 
-    expect(async () => alarm.notify()).toThrow(Emotions.Invariants.AlarmAdviceAvailable.error);
+    expect(() => alarm.notify()).toThrow("alarm.advice.available");
     expect(alarm.pullEvents()).toEqual([]);
   });
 
@@ -53,7 +53,7 @@ describe("Alarm.notify", async () => {
       deps,
     );
 
-    expect(async () => alarm.notify()).toThrow(Emotions.Invariants.AlarmAdviceAvailable.error);
+    expect(() => alarm.notify()).toThrow("alarm.advice.available");
     expect(alarm.pullEvents()).toEqual([]);
   });
 });

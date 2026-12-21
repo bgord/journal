@@ -27,4 +27,30 @@ describe("WeeklyReview.fail", async () => {
       insights: undefined,
     });
   });
+
+  test("WeeklyReviewCompletedOnce - already completed", async () => {
+    const weeklyReview = Emotions.Aggregates.WeeklyReview.build(
+      mocks.weeklyReviewId,
+      [mocks.GenericWeeklyReviewRequestedEvent, mocks.GenericWeeklyReviewCompletedEvent],
+      deps,
+    );
+
+    await bg.CorrelationStorage.run(mocks.correlationId, async () => {
+      expect(() => weeklyReview.fail()).toThrow("weekly.review.completed.once");
+    });
+    expect(weeklyReview.pullEvents()).toEqual([]);
+  });
+
+  test("WeeklyReviewCompletedOnce - already failed", async () => {
+    const weeklyReview = Emotions.Aggregates.WeeklyReview.build(
+      mocks.weeklyReviewId,
+      [mocks.GenericWeeklyReviewRequestedEvent, mocks.GenericWeeklyReviewFailedEvent],
+      deps,
+    );
+
+    await bg.CorrelationStorage.run(mocks.correlationId, async () => {
+      expect(() => weeklyReview.fail()).toThrow("weekly.review.completed.once");
+    });
+    expect(weeklyReview.pullEvents()).toEqual([]);
+  });
 });

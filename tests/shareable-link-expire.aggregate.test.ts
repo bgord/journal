@@ -50,9 +50,30 @@ describe("ShareableLink.expire", async () => {
       deps,
     );
 
-    expect(async () => shareableLink.expire()).toThrow(
-      Publishing.Invariants.ShareableLinkExpirationTimePassed.error,
+    expect(() => shareableLink.expire()).toThrow("shareable.link.expiration.time.passed");
+    expect(shareableLink.pullEvents()).toEqual([]);
+  });
+
+  test("ShareableLinkExpirationTimePassed - missing state", async () => {
+    const shareableLink = Publishing.Aggregates.ShareableLink.build(mocks.shareableLinkId, [], deps);
+
+    expect(() => shareableLink.expire()).toThrow("shareable.link.expiration.time.passed");
+    expect(shareableLink.pullEvents()).toEqual([]);
+  });
+
+  test("ShareableLinkExpirationTimePassed - zero duration", async () => {
+    const shareableLink = Publishing.Aggregates.ShareableLink.build(
+      mocks.shareableLinkId,
+      [
+        {
+          ...mocks.GenericShareableLinkCreatedEvent,
+          payload: { ...mocks.GenericShareableLinkCreatedEvent.payload, durationMs: tools.Duration.Ms(0).ms },
+        },
+      ],
+      deps,
     );
+
+    expect(() => shareableLink.expire()).toThrow("shareable.link.expiration.time.passed");
     expect(shareableLink.pullEvents()).toEqual([]);
   });
 });

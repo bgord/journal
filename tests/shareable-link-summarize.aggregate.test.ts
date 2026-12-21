@@ -10,7 +10,7 @@ describe("ShareableLink.summarize", async () => {
   test("ShareableLinkExists", () => {
     const shareableLink = Publishing.Aggregates.ShareableLink.build(mocks.shareableLinkId, [], deps);
 
-    expect(() => shareableLink.summarize()).toThrow(Publishing.Invariants.ShareableLinkExists.error);
+    expect(() => shareableLink.summarize()).toThrow("shareable.link.exists");
   });
 
   test("happy path", () => {

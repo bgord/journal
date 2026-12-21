@@ -45,7 +45,7 @@ describe("Alarm.cancel", async () => {
       deps,
     );
 
-    expect(async () => alarm.cancel()).toThrow(Emotions.Invariants.AlarmIsCancellable.error);
+    expect(() => alarm.cancel()).toThrow("alarm.is.cancellable");
     expect(alarm.pullEvents()).toEqual([]);
   });
 
@@ -61,14 +61,14 @@ describe("Alarm.cancel", async () => {
       deps,
     );
 
-    expect(async () => alarm.cancel()).toThrow(Emotions.Invariants.AlarmIsCancellable.error);
+    expect(() => alarm.cancel()).toThrow("alarm.is.cancellable");
     expect(alarm.pullEvents()).toEqual([]);
   });
 
   test("AlarmExists", async () => {
     const alarm = Emotions.Aggregates.Alarm.build(mocks.alarmId, [], deps);
 
-    expect(async () => alarm.cancel()).toThrow(Emotions.Invariants.AlarmExists.error);
+    expect(() => alarm.cancel()).toThrow("alarm.exists");
     expect(alarm.pullEvents()).toEqual([]);
   });
 });

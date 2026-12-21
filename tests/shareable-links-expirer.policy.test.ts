@@ -142,4 +142,16 @@ describe("ShareableLinksExpirer", async () => {
 
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericShareableLinkExpiredEvent]);
   });
+
+  test("subscriptions", async () => {
+    using eventBusOn = spyOn(di.Tools.EventBus, "on").mockImplementation(() => {});
+
+    new Publishing.Policies.ShareableLinksExpirer({
+      ...di.Adapters.System,
+      ...di.Tools,
+      ExpiringShareableLinks: di.Adapters.Publishing.ExpiringShareableLinks,
+    });
+
+    expect(eventBusOn).toHaveBeenCalledWith("HOUR_HAS_PASSED_EVENT", expect.any(Function));
+  });
 });

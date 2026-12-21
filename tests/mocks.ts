@@ -1056,12 +1056,13 @@ export const weeklyReviewSkipped: Emotions.VO.WeeklyReviewSnapshot = {
   status: Emotions.VO.WeeklyReviewStatusEnum.skipped,
 };
 
-export const weeklyReviewFull: Emotions.Queries.WeeklyReviewExportDto = {
+export const weeklyReviewFull = {
   ...weeklyReview,
+  id: weeklyReviewId,
   patternDetections: [],
   entries: [],
   alarms: [],
-};
+} satisfies Emotions.Queries.WeeklyReviewExportDto;
 
 export const alarm: Emotions.VO.AlarmSnapshot = {
   id: alarmId,
@@ -1193,4 +1194,59 @@ export const historyItem = {
 const IntentionalError = "intentional.error" as const;
 export const throwIntentionalErrorAsync = async () => {
   throw new Error(IntentionalError);
+};
+
+export const weeklyReviewFullSkipped = {
+  ...weeklyReviewFull,
+  status: Emotions.VO.WeeklyReviewStatusEnum.skipped,
+} satisfies Emotions.Queries.WeeklyReviewExportDto;
+
+export const dashboard: Emotions.Queries.DashboardDto = {
+  heatmap: [
+    { emotionLabel: Emotions.VO.GenevaWheelEmotion.joy, emotionIntensity: 5 },
+    { emotionLabel: Emotions.VO.GenevaWheelEmotion.anger, emotionIntensity: 3 },
+    { emotionLabel: Emotions.VO.GenevaWheelEmotion.sadness, emotionIntensity: 2 },
+  ],
+  alarms: {
+    inactivity: [
+      { id: alarmId, generatedAt: T0.ms, inactivityDays: tools.Int.positive(7), advice: advice.get() },
+    ],
+    entry: [
+      {
+        id: alarmId,
+        generatedAt: T0.ms,
+        name: Emotions.VO.AlarmNameOption.NEGATIVE_EMOTION_EXTREME_INTENSITY_ALARM,
+        advice: advice.get(),
+        emotionLabel: Emotions.VO.GenevaWheelEmotion.anger,
+      },
+    ],
+  },
+  entries: {
+    counts: {
+      today: tools.Int.nonNegative(1),
+      lastWeek: tools.Int.nonNegative(2),
+      allTime: tools.Int.nonNegative(3),
+    },
+    top: {
+      reactions: [
+        {
+          id: entryId,
+          reactionDescription: "Went for a walk",
+          reactionType: Emotions.VO.GrossEmotionRegulationStrategy.reappraisal,
+          reactionEffectiveness: 4,
+        },
+      ],
+      emotions: {
+        today: [
+          { id: entryId, emotionLabel: Emotions.VO.GenevaWheelEmotion.joy, hits: tools.Int.nonNegative(1) },
+        ],
+        lastWeek: [
+          { id: entryId, emotionLabel: Emotions.VO.GenevaWheelEmotion.joy, hits: tools.Int.nonNegative(2) },
+        ],
+        allTime: [
+          { id: entryId, emotionLabel: Emotions.VO.GenevaWheelEmotion.joy, hits: tools.Int.nonNegative(3) },
+        ],
+      },
+    },
+  },
 };

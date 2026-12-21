@@ -300,4 +300,24 @@ describe("AlarmOrchestrator", async () => {
 
     expect(eventStoreSave).not.toHaveBeenCalled();
   });
+
+  test("subscriptions", async () => {
+    using eventBusOn = spyOn(di.Tools.EventBus, "on").mockImplementation(() => {});
+
+    new Emotions.Sagas.AlarmOrchestrator({
+      ...di.Adapters.System,
+      ...di.Tools,
+      AiGateway: di.Adapters.AI.AiGateway,
+      AlarmCancellationLookup: di.Adapters.Emotions.AlarmCancellationLookup,
+      EntrySnapshot: di.Adapters.Emotions.EntrySnapshot,
+      UserContactOHQ: di.Adapters.Auth.UserContactOHQ,
+      UserLanguageOHQ: di.Adapters.Preferences.UserLanguageOHQ,
+      EMAIL_FROM: di.Env.EMAIL_FROM,
+    });
+
+    expect(eventBusOn).toHaveBeenCalledWith("ALARM_GENERATED_EVENT", expect.any(Function));
+    expect(eventBusOn).toHaveBeenCalledWith("ALARM_ADVICE_SAVED_EVENT", expect.any(Function));
+    expect(eventBusOn).toHaveBeenCalledWith("ALARM_NOTIFICATION_REQUESTED_EVENT", expect.any(Function));
+    expect(eventBusOn).toHaveBeenCalledWith("ENTRY_DELETED_EVENT", expect.any(Function));
+  });
 });

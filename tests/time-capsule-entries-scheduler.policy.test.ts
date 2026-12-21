@@ -97,4 +97,16 @@ describe("TimeCapsuleEntriesScheduler", async () => {
       mocks.GenericReactionLoggedEvent,
     ]);
   });
+
+  test("subscriptions", async () => {
+    using eventBusOn = spyOn(di.Tools.EventBus, "on").mockImplementation(() => {});
+
+    new Emotions.Policies.TimeCapsuleEntriesScheduler({
+      ...di.Adapters.System,
+      ...di.Tools,
+      TimeCapsuleDueEntries: di.Adapters.Emotions.TimeCapsuleDueEntries,
+    });
+
+    expect(eventBusOn).toHaveBeenCalledWith("HOUR_HAS_PASSED_EVENT", expect.any(Function));
+  });
 });

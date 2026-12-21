@@ -208,4 +208,17 @@ describe("InactivityAlarmScheduler", async () => {
     expect(userDirectoryOhqListActiveUserIds).not.toHaveBeenCalled();
     expect(eventStoreSave).not.toHaveBeenCalled();
   });
+
+  test("subscriptions", async () => {
+    using eventBusOn = spyOn(di.Tools.EventBus, "on").mockImplementation(() => {});
+
+    new Emotions.Policies.InactivityAlarmScheduler({
+      ...di.Adapters.System,
+      ...di.Tools,
+      UserDirectoryOHQ: di.Adapters.Auth.UserDirectoryOHQ,
+      GetLatestEntryTimestampForUserQuery: di.Adapters.Emotions.GetLatestEntryTimestampForUserQuery,
+    });
+
+    expect(eventBusOn).toHaveBeenCalledWith("HOUR_HAS_PASSED_EVENT", expect.any(Function));
+  });
 });

@@ -38,9 +38,7 @@ describe("WeeklyReview.complete", async () => {
     );
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () => {
-      expect(async () => weeklyReview.complete(mocks.insights)).toThrow(
-        Emotions.Invariants.WeeklyReviewCompletedOnce.error,
-      );
+      expect(() => weeklyReview.complete(mocks.insights)).toThrow("weekly.review.completed.once");
     });
     expect(weeklyReview.pullEvents()).toEqual([]);
   });
@@ -53,9 +51,7 @@ describe("WeeklyReview.complete", async () => {
     );
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () => {
-      expect(async () => weeklyReview.complete(mocks.insights)).toThrow(
-        Emotions.Invariants.WeeklyReviewCompletedOnce.error,
-      );
+      expect(() => weeklyReview.complete(mocks.insights)).toThrow("weekly.review.completed.once");
     });
     expect(weeklyReview.pullEvents()).toEqual([]);
   });

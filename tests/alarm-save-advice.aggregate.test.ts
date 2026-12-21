@@ -38,9 +38,7 @@ describe("Alarm.saveAdvice", async () => {
       deps,
     );
 
-    expect(async () => alarm.saveAdvice(mocks.advice)).toThrow(
-      Emotions.Invariants.AlarmAlreadyGenerated.error,
-    );
+    expect(() => alarm.saveAdvice(mocks.advice)).toThrow("alarm.already.generated");
     expect(alarm.pullEvents()).toEqual([]);
   });
 });

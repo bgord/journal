@@ -90,4 +90,16 @@ describe("WeeklyReviewScheduler", async () => {
 
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericWeeklyReviewSkippedEvent]);
   });
+
+  test("subscriptions", async () => {
+    using eventBusOn = spyOn(di.Tools.EventBus, "on").mockImplementation(() => {});
+
+    new Emotions.Policies.WeeklyReviewScheduler({
+      ...di.Adapters.System,
+      ...di.Tools,
+      UserDirectoryOHQ: di.Adapters.Auth.UserDirectoryOHQ,
+    });
+
+    expect(eventBusOn).toHaveBeenCalledWith("HOUR_HAS_PASSED_EVENT", expect.any(Function));
+  });
 });

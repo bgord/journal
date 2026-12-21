@@ -41,7 +41,7 @@ describe("Alarm.complete", async () => {
     const alarm = Emotions.Aggregates.Alarm.build(mocks.alarmId, [mocks.GenericAlarmGeneratedEvent], deps);
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () => {
-      expect(async () => alarm.complete()).toThrow(Emotions.Invariants.AlarmNotificationRequested.error);
+      expect(() => alarm.complete()).toThrow("alarm.notification.requested");
     });
   });
 });
