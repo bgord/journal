@@ -81,4 +81,33 @@ describe("LowCopingEffectivenessPattern", async () => {
       expect(result).toEqual([]);
     });
   });
+
+  test("true - mean 1 - above minimum entries", async () => {
+    await bg.CorrelationStorage.run(mocks.correlationId, () => {
+      const result = detector.detect({
+        entries: [
+          mocks.positiveMaladaptiveEntry,
+          mocks.positiveMaladaptiveEntry,
+          mocks.positiveMaladaptiveEntry,
+          mocks.positiveMaladaptiveEntry,
+        ],
+        patterns: [Emotions.Services.Patterns.LowCopingEffectivenessPattern],
+        week: mocks.week,
+        userId: mocks.userId,
+      });
+
+      expect(result).toEqual([mocks.LowCopingEffectivenessPatternDetectedEvent]);
+    });
+  });
+
+  test("false - mean 4", () => {
+    const result = detector.detect({
+      entries: [mocks.positiveAdaptiveEntry, mocks.positiveAdaptiveEntry, mocks.positiveAdaptiveEntry],
+      patterns: [Emotions.Services.Patterns.LowCopingEffectivenessPattern],
+      week: mocks.week,
+      userId: mocks.userId,
+    });
+
+    expect(result).toEqual([]);
+  });
 });

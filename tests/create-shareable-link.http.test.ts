@@ -147,6 +147,35 @@ describe(`POST ${url}`, async () => {
     expect(eventStoreSave).not.toHaveBeenCalled();
   });
 
+  test("validation - ShareableLinksPerOwnerLimit - above limit", async () => {
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(
+      spyOn(di.Adapters.Publishing.ShareableLinksQuotaQuery, "execute").mockResolvedValue({
+        count: tools.Int.nonNegative(4),
+      }),
+    );
+
+    const response = await server.request(
+      url,
+      {
+        method: "POST",
+        body: JSON.stringify({
+          publicationSpecification: "entries",
+          durationMs: 1000,
+          dateRangeStart: mocks.dateRangeStart,
+          dateRangeEnd: mocks.dateRangeEnd,
+        }),
+        headers: mocks.correlationIdHeaders,
+      },
+      mocks.ip,
+    );
+
+    await testcases.assertInvariantError(response, 403, "ShareableLinksPerOwnerLimit");
+    expect(eventStoreSave).not.toHaveBeenCalled();
+  });
+
   test("happy path", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     const ids = new bg.IdProviderDeterministicAdapter([mocks.shareableLinkId]);
