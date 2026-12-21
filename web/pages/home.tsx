@@ -1,4 +1,3 @@
-// fallow-ignore-file unused-export
 import { useNotify, useToggle, useTranslations } from "@bgord/ui";
 import { Outlet } from "@tanstack/react-router";
 import { MoreHoriz } from "iconoir-react";

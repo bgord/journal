@@ -1,4 +1,3 @@
-// fallow-ignore-file unused-export
 import { useTranslations } from "@bgord/ui";
 import { Alarm, Calendar, Notes } from "iconoir-react";
 import { DashboardColumnHeader, DashboardSection } from "../components";

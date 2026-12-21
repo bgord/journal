@@ -1,4 +1,3 @@
-// fallow-ignore-file unused-export
 import { Dialog, Rhythm, useToggle, useTranslations } from "@bgord/ui";
 import { useNavigate } from "@tanstack/react-router";
 import { List } from "iconoir-react";
