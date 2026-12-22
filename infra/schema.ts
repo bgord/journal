@@ -21,7 +21,6 @@ import { WeeklyReviewStatusEnum } from "../modules/emotions/value-objects/weekly
 import { AccessValidity } from "../modules/publishing/value-objects/access-validity";
 import type { ShareableLinkIdType } from "../modules/publishing/value-objects/shareable-link-id";
 import { ShareableLinkStatusEnum } from "../modules/publishing/value-objects/shareable-link-status";
-import { SupportedLanguages } from "../modules/supported-languages";
 
 const toEnumList = (value: Record<string, string>) => {
   const [first, ...rest] = Object.keys(value);
@@ -359,7 +358,7 @@ export const userPreferences = sqliteTable(
     userId: text("userId", { length: 36 })
       .notNull()
       .references(() => users.id, { onDelete: "cascade" }),
-    preference: text("preference", SupportedLanguages).notNull(),
+    preference: text("preference", { enum: ["language"] }).notNull(),
     value: text("value").notNull().$type<tools.LanguageType>(),
     updatedAt: timestamp("updatedAt").notNull(),
   },
