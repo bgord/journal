@@ -11,7 +11,6 @@ export function Home() {
   const exportEntries = useToggle({ name: "entry-export" });
   const notify = useNotify();
 
-  // biome-ignore lint: lint/correctness/useExhaustiveDependencies
   useEffect(() => {
     const source = new EventSource("/api/sse");
 
@@ -20,6 +19,7 @@ export function Home() {
     );
 
     return () => source.close();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

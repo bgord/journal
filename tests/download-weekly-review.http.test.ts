@@ -65,7 +65,7 @@ describe("GET /api/weekly-review/:weeklyReviewId/export/download", async () => {
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(
       spyOn(di.Adapters.Emotions.WeeklyReviewExportQuery, "getFull").mockResolvedValue(
-        // @ts-expect-error
+        // @ts-expect-error Partial access
         mocks.weeklyReviewSkipped,
       ),
     );

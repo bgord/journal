@@ -17,6 +17,7 @@ export function RatingPills(props: RatingPillsProps) {
             data-focus-ring="neutral"
             fill={filled ? "var(--color-brand-600)" : "none"}
             height={size}
+            // eslint-disable-next-line react/no-array-index-key
             key={index}
             rx="2"
             stroke={filled ? "none" : "var(--color-brand-600)"}

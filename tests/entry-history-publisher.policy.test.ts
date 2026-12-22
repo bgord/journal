@@ -12,7 +12,7 @@ describe("EntryAlarmDetector", async () => {
     HistoryWriter: di.Adapters.History.HistoryWriter,
   });
 
-  test("onEmotionLoggedEvent", async () => {
+  test("onSituationLoggedEvent", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     const ids = new bg.IdProviderDeterministicAdapter([mocks.historyId]);
     using spies = new DisposableStack();

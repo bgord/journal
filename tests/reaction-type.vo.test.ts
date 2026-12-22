@@ -6,13 +6,13 @@ describe("ReactionType", () => {
     const options = Object.keys(GrossEmotionRegulationStrategy);
 
     options.forEach((option) =>
-      // @ts-expect-error
+      // @ts-expect-error Value comparison
       expect(new ReactionType(option).get()).toEqual(option),
     );
   });
 
   test("constructor - throws on unknown emotion regulation strategy", () => {
-    // @ts-expect-error
+    // @ts-expect-error Changed schema assertion
     expect(() => new ReactionType("something_else")).toThrow("reaction.type.invalid");
   });
 
@@ -94,7 +94,7 @@ describe("ReactionType", () => {
   });
 
   test("all - returns all options", () => {
-    // @ts-expect-error
+    // @ts-expect-error Value comparison
     expect(ReactionType.all()).toEqual(Object.keys(GrossEmotionRegulationStrategy));
   });
 

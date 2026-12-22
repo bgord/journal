@@ -23,7 +23,7 @@ describe("ReactionEffectiveness", () => {
   });
 
   test("constructor - rejects non-integer emotion intensity", () => {
-    // @ts-expect-error
+    // @ts-expect-error Changed schema assertion
     expect(() => new ReactionEffectiveness("123")).toThrow("reaction.effectiveness.min.max");
   });
 

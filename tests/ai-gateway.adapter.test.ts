@@ -54,7 +54,7 @@ describe("AiGateway", async () => {
     await bg.CorrelationStorage.run(
       mocks.correlationId,
       async () =>
-        await expect(async () => gateway.query(prompt, mocks.EmotionsAlarmEntryContext)).toThrowError(
+        await expect(async () => gateway.query(prompt, mocks.EmotionsAlarmEntryContext)).toThrow(
           AiQuotaExceededError,
         ),
     );

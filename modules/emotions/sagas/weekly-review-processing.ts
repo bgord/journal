@@ -112,7 +112,7 @@ export class WeeklyReviewProcessing {
       );
 
       await this.deps.CommandBus.emit(completeWeeklyReview);
-    } catch (_error) {
+    } catch {
       const command = bg.command(
         MarkWeeklyReviewAsFailedCommand,
         { payload: { weeklyReviewId: event.payload.weeklyReviewId, userId: event.payload.userId } },

@@ -1,6 +1,6 @@
 import type * as tools from "@bgord/tools";
 import type * as Auth from "../../auth/value-objects";
-import { UsageCategory } from "./usage-category";
+import type { UsageCategory } from "./usage-category";
 
 type CategoryDimensionMap = {
   [UsageCategory.INSPECT]: Record<string, never>;

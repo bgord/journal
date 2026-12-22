@@ -2,6 +2,7 @@ import { Rhythm, useExitAction, useMutation, useTranslations, WeakETag } from "@
 import { Link, useRouter } from "@tanstack/react-router";
 import { Timer, Xmark } from "iconoir-react";
 import { Form } from "../../app/services/home-entry-list-form";
+import { EntryOriginOption } from "../../modules/emotions/value-objects/entry-origin-option";
 import type { EntrySnapshotFormatted } from "../api";
 import {
   DescriptionLabel,
@@ -33,7 +34,7 @@ export function HomeEntry(props: EntrySnapshotFormatted) {
   if (!exit.visible) return null;
 
   return (
-    // @ts-expect-error
+    // @ts-expect-error data-animation is widened to string
     <li
       {...exit.attach}
       data-bg="neutral-900"
@@ -45,7 +46,7 @@ export function HomeEntry(props: EntrySnapshotFormatted) {
       data-stack="y"
     >
       <header data-cross="center" data-gap="3" data-stack="x" {...Rhythm().times(3).style.height}>
-        {props.origin === "time_capsule" && <Timer data-color="neutral-300" data-size="sm" />}
+        {props.origin === EntryOriginOption.time_capsule && <Timer data-color="neutral-300" data-size="sm" />}
         <EntryStartedAt data-mr="auto" startedAt={props.startedAt} />
         <Link
           className="c-button"

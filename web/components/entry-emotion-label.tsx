@@ -8,7 +8,7 @@ export function EntryEmotionLabel(
   const { emotionLabel, ...rest } = props;
 
   return (
-    <button className="c-badge" data-variant="primary" {...rest}>
+    <button className="c-badge" data-variant="primary" type="button" {...rest}>
       {t(`entry.emotion.label.value.${emotionLabel}`)}
     </button>
   );

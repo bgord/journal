@@ -76,7 +76,7 @@ describe("NegativeEmotionExtremeIntensityAlarm", () => {
 
   test("unknown event", () => {
     const result = Emotions.Services.EmotionAlarmDetector.detect({
-      // @ts-expect-error
+      // @ts-expect-error Changed schema assertion
       event: mocks.GenericHourHasPassedEvent,
       alarms: [Emotions.Services.NegativeEmotionExtremeIntensityAlarm],
     });

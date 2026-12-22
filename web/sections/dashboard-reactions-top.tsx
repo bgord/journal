@@ -25,7 +25,7 @@ export function DashboardReactionsTop() {
                 <div data-color="neutral-500">{t(`entry.reaction.type.value.${reaction.reactionType}`)}</div>
               </div>
 
-              <div data-ml="1">"{reaction.reactionDescription}"</div>
+              <div data-ml="1">&quot;{reaction.reactionDescription}&quot;</div>
             </li>
           ))}
         </ul>

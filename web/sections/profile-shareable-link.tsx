@@ -26,7 +26,7 @@ export function ProfileShareableLink(props: ShareableLinkSnapshot) {
   if (!exit.visible) return null;
 
   return (
-    // @ts-expect-error
+    // @ts-expect-error data-animation is widened to string
     <li
       {...exit.attach}
       data-bg="neutral-800"

@@ -10,8 +10,8 @@ export class EmotionAlarmDetector {
   static detect(config: AlarmGeneratorConfigType): Emotions.VO.AlarmDetection | null {
     const result = config.alarms
       .map((Alarm) => new Alarm().check(config.event))
-      .filter((result) => result !== null);
+      .find((result) => result !== null);
 
-    return result[0] ?? null;
+    return result ?? null;
   }
 }

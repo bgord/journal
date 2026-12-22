@@ -23,7 +23,7 @@ describe("EmotionIntensity", () => {
   });
 
   test("constructor - rejects non-integer emotion intensity", () => {
-    // @ts-expect-error
+    // @ts-expect-error Changed schema assertion
     expect(() => new EmotionIntensity("123")).toThrow("emotion.intensity.min.max");
   });
 

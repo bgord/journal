@@ -75,6 +75,7 @@ export class AlarmOrchestrator {
           metadata: { detection, language },
         });
 
+        // eslint-disable-next-line @typescript-eslint/return-await
         return this.deps.CommandBus.emit(cancel);
       }
 
@@ -88,7 +89,7 @@ export class AlarmOrchestrator {
       );
 
       await this.deps.CommandBus.emit(command);
-    } catch (_error) {
+    } catch {
       await this.deps.CommandBus.emit(cancel);
     }
   }

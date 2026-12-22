@@ -13,8 +13,7 @@ import {
 } from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import { useEffect } from "react";
-import type { types } from "../../app/services/home-entry-add-form";
-import { Form } from "../../app/services/home-entry-add-form";
+import { type types, Form } from "../../app/services/home-entry-add-form";
 import type { EntrySnapshotFormatted } from "../api";
 import {
   ButtonCancel,
@@ -32,7 +31,7 @@ export function HomeEntryReaction(props: EntrySnapshotFormatted) {
   const metaEnterSubmit = useMetaEnterSubmit();
 
   const reactionDescriptionEdit = useToggle({ name: "reaction-description" });
-  const reactionDescription = useTextField<types.ReactionDescriptionType>({
+  const reactionDescription = useTextField({
     ...Form.reactionDescription.field,
     defaultValue: props.reactionDescription ?? undefined,
   });
@@ -43,7 +42,7 @@ export function HomeEntryReaction(props: EntrySnapshotFormatted) {
   });
   const reactionTypeEdit = useToggle({ name: "reaction-type" });
 
-  const reactionEffectiveness = useNumberField<types.ReactionEffectivenessType>({
+  const reactionEffectiveness = useNumberField({
     ...Form.reactionEffectiveness.field,
     defaultValue: props.reactionEffectiveness ?? undefined,
   });
@@ -63,9 +62,9 @@ export function HomeEntryReaction(props: EntrySnapshotFormatted) {
     onSuccess: () => router.invalidate({ filter: (r) => r.id === homeRoute.id, sync: true }),
   });
 
-  // biome-ignore lint: lint/correctness/useExhaustiveDependencies
   useEffect(() => {
     if (reactionEffectiveness.changed || reactionType.changed) void mutation.mutate();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reactionEffectiveness.changed, reactionType.changed]);
 
   return (

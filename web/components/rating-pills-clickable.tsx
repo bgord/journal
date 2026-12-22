@@ -1,7 +1,6 @@
 import type { UseNumberFieldReturnType } from "@bgord/ui";
-import type { types } from "../../app/services/home-entry-add-form";
 
-type ClickableRatingPillsProps = { total?: number } & UseNumberFieldReturnType<types.EmotionIntensityType>;
+type ClickableRatingPillsProps = { total?: number } & UseNumberFieldReturnType;
 
 export function RatingPillsClickable(props: ClickableRatingPillsProps) {
   const { value, total = 5 } = props;

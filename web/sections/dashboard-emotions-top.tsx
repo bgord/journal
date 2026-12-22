@@ -20,8 +20,8 @@ export function DashboardEmotionsTop(
 
       {props.emotions[0] && (
         <ul data-gap="3" data-stack="y">
-          {props.emotions.map((stat, index) => (
-            <li data-gap="3" data-stack="x" key={`top-emotions-all-${stat}-${index}`}>
+          {props.emotions.map((stat) => (
+            <li data-gap="3" data-stack="x" key={`top-emotions-all-${stat.emotionLabel}`}>
               <div className="c-badge" data-variant="primary">
                 {stat.hits}
               </div>

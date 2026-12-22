@@ -79,12 +79,12 @@ describe("AlarmNotificationFactory", async () => {
   });
 
   test("unknown type", async () => {
-    expect(
+    await expect(
       async () =>
         await new Emotions.Services.AlarmNotificationFactory(
           di.Adapters.Emotions.EntrySnapshot,
           languages.supported.en,
-          // @ts-expect-error
+          // @ts-expect-error Changed schema assertion
         ).create(new Emotions.VO.AlarmDetection("unknown", "unknown"), mocks.advice),
     ).toThrow("alarm.notification.factory.error.unknown.trigger");
   });

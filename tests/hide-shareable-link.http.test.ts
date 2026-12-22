@@ -32,7 +32,7 @@ describe("POST /api/publishing/link/:shareableLinkId/hide", async () => {
 
   test("happy path", async () => {
     using spies = new DisposableStack();
-    // @ts-expect-error
+    // @ts-expect-error Partial access
     spies.use(spyOn(db, "update").mockReturnValue({ set: jest.fn().mockReturnValue({ where: jest.fn() }) }));
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
 

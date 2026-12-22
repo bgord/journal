@@ -81,7 +81,7 @@ describe("QuotaSpecification", async () => {
     });
   });
 
-  test("EmotionsWeeklyReviewInsightContext - USER_DAILY violations", async () => {
+  test("EmotionsWeeklyReviewInsightContext - EMOTIONS_WEEKLY_REVIEW_INSIGHT_WEEKLY violations", async () => {
     const used = tools.Int.nonNegative(1);
     using _ = spyOn(di.Adapters.AI.BucketCounter, "getMany").mockResolvedValue({
       [mocks.userDailyBucket]: used,
@@ -125,7 +125,7 @@ describe("QuotaSpecification", async () => {
     });
   });
 
-  test("EmotionsAlarmInactivityWeeklyContext - USER_DAILY violations", async () => {
+  test("EmotionsAlarmInactivityWeeklyContext - EMOTIONS_ALARM_INACTIVITY_WEEKLY violations", async () => {
     const used = tools.Int.nonNegative(1);
     using _ = spyOn(di.Adapters.AI.BucketCounter, "getMany").mockResolvedValue({
       [mocks.userDailyBucket]: used,

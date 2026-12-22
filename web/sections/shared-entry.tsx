@@ -1,6 +1,7 @@
 import { Rhythm, useTranslations } from "@bgord/ui";
 import { Timer } from "iconoir-react";
 import { Form } from "../../app/services/home-entry-add-form";
+import { EntryOriginOption } from "../../modules/emotions/value-objects/entry-origin-option";
 import type { EntrySnapshotFormatted } from "../api";
 import {
   DescriptionLabel,
@@ -29,7 +30,7 @@ export function SharedEntry(props: EntrySnapshotFormatted) {
       data-stack="y"
     >
       <header data-cross="center" data-main="between" data-stack="x" {...Rhythm().times(3).style.height}>
-        {props.origin === "time_capsule" && <Timer data-color="neutral-300" data-size="sm" />}
+        {props.origin === EntryOriginOption.time_capsule && <Timer data-color="neutral-300" data-size="sm" />}
         <EntryStartedAt startedAt={props.startedAt} />
       </header>
 

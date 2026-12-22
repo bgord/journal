@@ -65,6 +65,7 @@ export const GetDashboard =
 
         return {
           t: label.isPositive() ? 1 : 0,
+          // eslint-disable-next-line no-nested-ternary
           c: intensity.isExtreme() ? "600" : intensity.isIntensive() ? "400" : "200",
         };
       }),

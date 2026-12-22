@@ -41,7 +41,7 @@ export function HomeEntryExport() {
         data-variant="secondary"
         download
         href={url}
-        rel="noopener"
+        rel="noopener noreferrer"
         target="_blank"
         type="button"
       >

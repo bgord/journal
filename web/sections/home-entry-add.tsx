@@ -16,8 +16,7 @@ import {
 import { useRouter } from "@tanstack/react-router";
 import { Book, Plus, Timer, TimerOff } from "iconoir-react";
 import { useState } from "react";
-import type { types } from "../../app/services/home-entry-add-form";
-import { Form } from "../../app/services/home-entry-add-form";
+import { type types, Form } from "../../app/services/home-entry-add-form";
 import { ButtonCancel, ButtonClose, RatingPillsClickable, Select, Separator } from "../components";
 import { homeRoute } from "../router";
 

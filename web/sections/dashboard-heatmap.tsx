@@ -12,7 +12,8 @@ export function DashboardHeatmap() {
           data-bg={point.t ? `positive-${point.c}` : `danger-${point.c}`}
           data-br="xs"
           data-interaction="subtle-scale"
-          key={`heatmap-${point}-${index}`}
+          // eslint-disable-next-line react/no-array-index-key
+          key={`heatmap-${index}`}
           {...Rhythm(10).times(1).style.square}
         />
       ))}

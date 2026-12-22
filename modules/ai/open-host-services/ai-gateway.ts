@@ -34,7 +34,7 @@ export class AiGateway implements Ports.AiGatewayPort {
   ): Promise<VO.Advice> {
     const verification = await this.check(context);
 
-    if (verification.violations.length) {
+    if (verification.violations.length > 0) {
       const event = bg.event(
         Events.AiQuotaExceededEvent,
         `user_ai_usage_${context.userId}`,

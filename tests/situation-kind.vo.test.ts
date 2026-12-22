@@ -6,13 +6,13 @@ describe("SituationKind", () => {
     const options = Object.keys(SituationKindOptions);
 
     options.forEach((option) =>
-      // @ts-expect-error
+      // @ts-expect-error Value comparison
       expect(new SituationKind(option).get()).toEqual(option),
     );
   });
 
   test("constructor - throws on unknown emotion", () => {
-    // @ts-expect-error
+    // @ts-expect-error Changed schema assertion
     expect(() => new SituationKind("something_else")).toThrow("situation.kind.invalid");
   });
 
@@ -31,7 +31,7 @@ describe("SituationKind", () => {
   });
 
   test("all - returns all options", () => {
-    // @ts-expect-error
+    // @ts-expect-error Value comparison
     expect(SituationKind.all()).toEqual(Object.keys(SituationKindOptions));
   });
 

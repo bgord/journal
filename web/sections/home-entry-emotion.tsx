@@ -10,8 +10,7 @@ import {
 } from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
 import { useEffect } from "react";
-import type { types } from "../../app/services/home-entry-add-form";
-import { Form } from "../../app/services/home-entry-add-form";
+import { type types, Form } from "../../app/services/home-entry-add-form";
 import type { EntrySnapshotFormatted } from "../api";
 import { ButtonCancel, EntryEmotionLabel, RatingPillsClickable, Select } from "../components";
 import { homeRoute } from "../router";
@@ -26,7 +25,7 @@ export function EntryEmotion(props: EntrySnapshotFormatted) {
     defaultValue: props.emotionLabel ?? undefined,
   });
 
-  const emotionIntensity = useNumberField<types.EmotionIntensityType>({
+  const emotionIntensity = useNumberField({
     ...Form.emotionIntensity.field,
     defaultValue: props.emotionIntensity ?? undefined,
   });
@@ -42,9 +41,9 @@ export function EntryEmotion(props: EntrySnapshotFormatted) {
     onSuccess: () => router.invalidate({ filter: (r) => r.id === homeRoute.id, sync: true }),
   });
 
-  // biome-ignore lint: lint/correctness/useExhaustiveDependencies
   useEffect(() => {
     if (emotionIntensity.changed || emotionLabel.changed) void mutation.mutate();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [emotionIntensity.changed, emotionLabel.changed]);
 
   return (

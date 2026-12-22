@@ -6,13 +6,13 @@ describe("EmotionLabel", () => {
     const options = Object.keys(GenevaWheelEmotion);
 
     options.forEach((option) =>
-      // @ts-expect-error
+      // @ts-expect-error Value comparison
       expect(new EmotionLabel(option).get()).toEqual(option),
     );
   });
 
   test("constructor - throws on unknown emotion", () => {
-    // @ts-expect-error
+    // @ts-expect-error Changed schema assertion
     expect(() => new EmotionLabel("something_else")).toThrow("emotion.label.invalid");
   });
 

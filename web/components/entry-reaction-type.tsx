@@ -1,5 +1,4 @@
 import { useTranslations } from "@bgord/ui";
-import type React from "react";
 import type { EntrySnapshotFormatted } from "../api";
 
 export function EntryReactionType(
@@ -9,7 +8,7 @@ export function EntryReactionType(
   const { reactionType, ...rest } = props;
 
   return (
-    <button className="c-badge" data-variant="primary" {...rest}>
+    <button className="c-badge" data-variant="primary" type="button" {...rest}>
       {t(`entry.reaction.type.value.${reactionType}`)}
     </button>
   );
