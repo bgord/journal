@@ -26,15 +26,13 @@ describe(`GET ${url}`, async () => {
     const response = await server.request(url, { method: "GET" }, mocks.ip);
 
     expect(response.status).toEqual(200);
-    expect(response.headers.get("content-type")).toEqual("application/gzip");
+    expect(response.headers.get("content-type")).toEqual("application/zip");
     expect(response.headers.get("content-disposition")).toEqual(
-      `attachment; filename="export-${mocks.T0}.tar"`,
+      `attachment; filename="export-${mocks.T0}.zip"`,
     );
 
-    const bytes = new Uint8Array(await response.arrayBuffer());
-    const tar = new TextDecoder().decode(Bun.gunzipSync(bytes));
+    const files = await new Bun.Archive(await response.bytes(), { format: "zip" }).files();
 
-    expect(tar).toContain(`entry-export-${mocks.T0}.csv`);
-    expect(tar).toContain(`alarm-export-${mocks.T0}.csv`);
+    expect([...files.keys()]).toEqual([`entry-export-${mocks.T0}.csv`, `alarm-export-${mocks.T0}.csv`]);
   });
 });
