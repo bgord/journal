@@ -6,7 +6,7 @@ export const Form = {
   dateRangeEnd: { field: { name: "dateRangeEnd", defaultValue: form.date.min.today() } },
   strategy: {
     field: { name: "strategy", defaultValue: EntryExportStrategyOptions.text },
-    options: Object.keys(EntryExportStrategyOptions),
+    options: Object.values(EntryExportStrategyOptions),
   },
 };
 

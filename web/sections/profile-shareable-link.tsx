@@ -1,7 +1,10 @@
 import { useExitAction, useMutation, useTranslations } from "@bgord/ui";
 import { Link, useRouter } from "@tanstack/react-router";
 import { Clock, OpenInWindow } from "iconoir-react";
-import { ShareableLinkStatusEnum } from "../../app/services/create-shareable-link-form";
+import {
+  type ShareableLinkSpecification,
+  ShareableLinkStatusEnum,
+} from "../../app/services/create-shareable-link-form";
 import type { ShareableLinkSnapshot } from "../api";
 import { ButtonCopy } from "../components";
 import { profileRoute } from "../router";
@@ -63,7 +66,11 @@ export function ProfileShareableLink(props: ShareableLinkSnapshot) {
       )}
 
       <div data-gap="2" data-stack="y">
-        <div>{t(`profile.shareable_links.specification.${props.publicationSpecification}.value`)}</div>
+        <div>
+          {t(
+            `profile.shareable_links.specification.${props.publicationSpecification as ShareableLinkSpecification}.value`,
+          )}
+        </div>
 
         <div data-color="neutral-300">
           {props.dateRangeStart} - {props.dateRangeEnd}

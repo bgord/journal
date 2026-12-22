@@ -13,7 +13,9 @@ export function EntryAlarms(props: EntrySnapshotFormatted) {
           <div data-color="neutral-300" data-cross="center" data-gap="2" data-stack="x">
             <Alarm data-color="danger-200" data-size="sm" />
             {t(`alarm.name.${alarm.name}`)} alarm for
-            <div className="c-badge">{t(`entry.emotion.label.value.${alarm.emotionLabel}`)}</div>
+            {alarm.emotionLabel && (
+              <div className="c-badge">{t(`entry.emotion.label.value.${alarm.emotionLabel}`)}</div>
+            )}
           </div>
 
           <Advice data-color="brand-100">{alarm.advice}</Advice>

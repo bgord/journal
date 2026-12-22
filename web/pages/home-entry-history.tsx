@@ -1,4 +1,4 @@
-import { Dialog, Rhythm, useToggle, useTranslations } from "@bgord/ui";
+import { Dialog, Rhythm, type TranslationsKeyType, useToggle, useTranslations } from "@bgord/ui";
 import { useNavigate } from "@tanstack/react-router";
 import { List } from "iconoir-react";
 import { Form } from "../../app/services/home-entry-list-form";
@@ -38,7 +38,7 @@ export function HomeEntryHistory() {
       <ul data-gap="2" data-mt="5" data-stack="y">
         {history.map((item) => (
           <li data-color="neutral-300" data-main="between" data-stack="x" key={item.id}>
-            <div>- {t(item.operation, item.payload as any)}</div>
+            <div>- {t(item.operation as TranslationsKeyType, item.payload as any)}</div>
             <div data-color="neutral-500" data-fs="xs" data-transform="font-variant-numeric">
               {item.createdAt}
             </div>

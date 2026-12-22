@@ -9,7 +9,7 @@ export function EntryEmotionLabel(
 
   return (
     <button className="c-badge" data-variant="primary" type="button" {...rest}>
-      {t(`entry.emotion.label.value.${emotionLabel}`)}
+      {emotionLabel && t(`entry.emotion.label.value.${emotionLabel}`)}
     </button>
   );
 }

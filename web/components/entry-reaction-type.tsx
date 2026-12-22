@@ -9,7 +9,7 @@ export function EntryReactionType(
 
   return (
     <button className="c-badge" data-variant="primary" type="button" {...rest}>
-      {t(`entry.reaction.type.value.${reactionType}`)}
+      {reactionType && t(`entry.reaction.type.value.${reactionType}`)}
     </button>
   );
 }

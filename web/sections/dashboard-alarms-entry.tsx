@@ -25,7 +25,7 @@ export function DashboardAlarmsEntry() {
                 <DashboardDate>{alarm.generatedAt}</DashboardDate>
 
                 <div data-color="neutral-300">
-                  {t(`dashboard.alarm.entry.${alarm.name}.description`, {
+                  {t("dashboard.alarm.entry.NEGATIVE_EMOTION_EXTREME_INTENSITY_ALARM.description", {
                     emotionLabel: t(`entry.emotion.label.value.${alarm.emotionLabel}`),
                   })}
                 </div>
