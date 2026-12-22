@@ -40,7 +40,7 @@ export class EntryProjector {
     );
     deps.EventBus.on(
       Emotions.Events.TIME_CAPSULE_ENTRY_SCHEDULED_EVENT,
-      this.onTimeCapsuleEntryScheduledEvent.bind(this),
+      deps.EventHandler.handle(this.onTimeCapsuleEntryScheduledEvent.bind(this)),
     );
   }
 

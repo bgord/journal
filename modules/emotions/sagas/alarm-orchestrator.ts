@@ -44,12 +44,18 @@ export class AlarmOrchestrator {
       Events.ALARM_GENERATED_EVENT,
       deps.EventHandler.handle(this.onAlarmGeneratedEvent.bind(this)),
     );
-    deps.EventBus.on(Events.ALARM_ADVICE_SAVED_EVENT, this.onAlarmAdviceSavedEvent.bind(this));
+    deps.EventBus.on(
+      Events.ALARM_ADVICE_SAVED_EVENT,
+      deps.EventHandler.handle(this.onAlarmAdviceSavedEvent.bind(this)),
+    );
     deps.EventBus.on(
       Events.ALARM_NOTIFICATION_REQUESTED_EVENT,
-      this.onAlarmNotificationRequestedEvent.bind(this),
+      deps.EventHandler.handle(this.onAlarmNotificationRequestedEvent.bind(this)),
     );
-    deps.EventBus.on(Events.ENTRY_DELETED_EVENT, this.onEntryDeletedEvent.bind(this));
+    deps.EventBus.on(
+      Events.ENTRY_DELETED_EVENT,
+      deps.EventHandler.handle(this.onEntryDeletedEvent.bind(this)),
+    );
   }
 
   async onAlarmGeneratedEvent(event: Events.AlarmGeneratedEventType) {
