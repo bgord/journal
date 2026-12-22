@@ -5,6 +5,6 @@ export const QuotaLimit = v.pipe(
   v.integer(),
   v.minValue(1),
   v.maxValue(1000),
-  v.brand("quota-limit"),
+  v.brand("QuotaLimit"),
 );
 export type QuotaLimitType = v.InferOutput<typeof QuotaLimit>;

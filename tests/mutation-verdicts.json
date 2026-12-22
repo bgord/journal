@@ -2,11 +2,6 @@
   "schema_version": "1",
   "verdicts": [
     {
-      "review_key": "d1eba4969db7ef31",
-      "verdict": "equivalent",
-      "note": "modules/ai/value-objects/quota-limit.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
       "review_key": "61464a93e3eb4ef9",
       "verdict": "equivalent",
       "note": "modules/emotions/command-handlers/handleGenerateAlarmCommand.ts - violations.length is never negative, so > 0 and != 0 are identical"
@@ -122,26 +117,6 @@
       "note": "modules/emotions/invariants/weekly-review-schedule.ts - invariant is only evaluated via passes() (never enforce), so its message is never thrown or read"
     },
     {
-      "review_key": "8408380dd3cca643",
-      "verdict": "equivalent",
-      "note": "modules/emotions/value-objects/alarm-id.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "47760447a6c0a0ca",
-      "verdict": "equivalent",
-      "note": "modules/emotions/value-objects/entry-id.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "c27701e21f60cdaf",
-      "verdict": "equivalent",
-      "note": "modules/emotions/value-objects/weekly-review-export-id.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
-      "review_key": "382cc4287eaba65f",
-      "verdict": "equivalent",
-      "note": "modules/emotions/value-objects/weekly-review-id.ts - v.brand string is a type-level tag only, no runtime effect"
-    },
-    {
       "review_key": "70e0319bf6cf3adf",
       "verdict": "equivalent",
       "note": "modules/publishing/commands/CREATE_SHAREABLE_LINK_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
@@ -155,11 +130,6 @@
       "review_key": "277d6ef58c0cd4ff",
       "verdict": "equivalent",
       "note": "modules/publishing/commands/REVOKE_SHAREABLE_LINK_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
-    },
-    {
-      "review_key": "6bf768eb853a7269",
-      "verdict": "equivalent",
-      "note": "modules/publishing/value-objects/shareable-link-id.ts - v.brand string is a type-level tag only, no runtime effect"
     }
   ]
 }
