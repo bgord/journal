@@ -2,7 +2,7 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import type { EnvironmentResultType } from "+infra/env";
 
-type Dependencies = { Clock: bg.ClockPort; Logger: bg.LoggerPort; Mailer: bg.MailerPort };
+type Dependencies = { Clock: bg.ClockPort; Mailer: bg.MailerPort };
 
 type AcceptedJob = bg.System.Jobs.SendEmailJobType;
 
@@ -20,8 +20,6 @@ export async function createJobQueue(
   });
   await new bg.JobRecovererSqliteAdapter({ db: store.db }).recover();
 
-  const JobHandler = new bg.HandlerWithLoggerStrategy(deps);
-
   const registry = new bg.JobRegistryAdapter<AcceptedJob>({
     [bg.System.Jobs.SEND_EMAIL_JOB]: {
       schema: bg.System.Jobs.SendEmailJobSchema,
@@ -29,7 +27,7 @@ export async function createJobQueue(
         new bg.JobRetryPolicyLimitStrategy(tools.Int.nonNegative(3)),
         new bg.JobRetryPolicyBackoffStrategy(new bg.RetryBackoffLinearStrategy(tools.Duration.Minutes(1))),
       ]),
-      handler: JobHandler.handle(bg.System.JobHandlers.SendEmailJobHandler(deps)),
+      handler: bg.System.JobHandlers.SendEmailJobHandler(deps),
     },
   });
 
