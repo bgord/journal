@@ -33,6 +33,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
               "/api/translations",
               "/api/profile-avatar/get",
               "/api/auth/get-session",
+              new URLPattern({ pathname: "/api/auth/reset-password/:token" }),
               "/api/publishing",
               "/api/ai-usage",
             ],
