@@ -2,84 +2,14 @@
   "schema_version": "1",
   "verdicts": [
     {
+      "review_key": "57bf1401d8ed4ec4",
+      "verdict": "equivalent",
+      "note": "modules/ai/open-host-services/ai-gateway.ts - violations.length is never negative, so > 0 and != 0 are identical"
+    },
+    {
       "review_key": "61464a93e3eb4ef9",
       "verdict": "equivalent",
       "note": "modules/emotions/command-handlers/handleGenerateAlarmCommand.ts - violations.length is never negative, so > 0 and != 0 are identical"
-    },
-    {
-      "review_key": "60cb659a06852bba",
-      "verdict": "equivalent",
-      "note": "modules/emotions/commands/CANCEL_ALARM_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
-    },
-    {
-      "review_key": "d40acc643daae8fb",
-      "verdict": "equivalent",
-      "note": "modules/emotions/commands/COMPLETE_ALARM_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
-    },
-    {
-      "review_key": "1df1f52ff6b8c34f",
-      "verdict": "equivalent",
-      "note": "modules/emotions/commands/COMPLETE_WEEKLY_REVIEW_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
-    },
-    {
-      "review_key": "74e163e69360888a",
-      "verdict": "equivalent",
-      "note": "modules/emotions/commands/DELETE_ENTRY_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
-    },
-    {
-      "review_key": "0d2c65cf64bb3265",
-      "verdict": "equivalent",
-      "note": "modules/emotions/commands/DETECT_WEEKLY_PATTERNS_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
-    },
-    {
-      "review_key": "7eacdcceed215c53",
-      "verdict": "equivalent",
-      "note": "modules/emotions/commands/EVALUATE_REACTION_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
-    },
-    {
-      "review_key": "f20e6e13d620736b",
-      "verdict": "equivalent",
-      "note": "modules/emotions/commands/EXPORT_WEEKLY_REVIEW_BY_EMAIL_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
-    },
-    {
-      "review_key": "531ad27e67222673",
-      "verdict": "equivalent",
-      "note": "modules/emotions/commands/GENERATE_ALARM_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
-    },
-    {
-      "review_key": "dc9631d4bacc85ed",
-      "verdict": "equivalent",
-      "note": "modules/emotions/commands/LOG_ENTRY_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
-    },
-    {
-      "review_key": "3686272e89d48b85",
-      "verdict": "equivalent",
-      "note": "modules/emotions/commands/MARK_WEEKLY_REVIEW_AS_FAILED_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
-    },
-    {
-      "review_key": "42bc566c5dd54be2",
-      "verdict": "equivalent",
-      "note": "modules/emotions/commands/REAPPRAISE_EMOTION_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
-    },
-    {
-      "review_key": "8141d6b173f5c58b",
-      "verdict": "equivalent",
-      "note": "modules/emotions/commands/REQUEST_ALARM_NOTIFICATION_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
-    },
-    {
-      "review_key": "f03c11df8911ed3a",
-      "verdict": "equivalent",
-      "note": "modules/emotions/commands/REQUEST_WEEKLY_REVIEW_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
-    },
-    {
-      "review_key": "dcb90ca4912c0f9d",
-      "verdict": "equivalent",
-      "note": "modules/emotions/commands/SAVE_ALARM_ADVICE_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
-    },
-    {
-      "review_key": "6a2968111d3ffec0",
-      "verdict": "equivalent",
-      "note": "modules/emotions/commands/SCHEDULE_TIME_CAPSULE_ENTRY.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
     },
     {
       "review_key": "8a6e90eb9149c6dc",
@@ -115,21 +45,6 @@
       "review_key": "3480ac838c857e74",
       "verdict": "equivalent",
       "note": "modules/emotions/invariants/weekly-review-schedule.ts - invariant is only evaluated via passes() (never enforce), so its message is never thrown or read"
-    },
-    {
-      "review_key": "70e0319bf6cf3adf",
-      "verdict": "equivalent",
-      "note": "modules/publishing/commands/CREATE_SHAREABLE_LINK_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
-    },
-    {
-      "review_key": "ad9216e51860826e",
-      "verdict": "equivalent",
-      "note": "modules/publishing/commands/EXPIRE_SHAREABLE_LINK_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
-    },
-    {
-      "review_key": "277d6ef58c0cd4ff",
-      "verdict": "equivalent",
-      "note": "modules/publishing/commands/REVOKE_SHAREABLE_LINK_COMMAND.ts - command name constant is referenced only via the constant (schema literal and bus registration), so renaming it changes nothing observable"
     }
   ]
 }
