@@ -133,7 +133,7 @@ describe("WeeklyReviewExportByEmail", async () => {
       attachments: [
         {
           filename: tools.Filename.fromString(`weekly-review-export-${mocks.week.toIsoId()}.pdf`).get(),
-          content: mocks.PDF,
+          content: Buffer.from(mocks.PDF),
           contentType: "application/pdf",
         },
       ],
