@@ -430,13 +430,13 @@ infra/
 │       ├── logger.adapter.ts
 │       ├── mailer.adapter.ts
 │       ├── nonce-provider.adapter.ts
-│       ├── profile-avatars
-│       │   └── 6369b955-f400-495d-a04f-15a05b7ff633.webp
 │       ├── remote-file-storage.adapter.ts
 │       ├── sleeper.adapter.ts
 │       ├── temporary-file.adapter.ts
 │       ├── timekeeper.adapter.ts
-│       └── timeout-runner.adapter.ts
+│       ├── timeout-runner.adapter.ts
+│       └── tmp
+│           └── 6369b955-f400-495d-a04f-15a05b7ff633.webp
 ├── bootstrap.ts
 ├── config.ts
 ├── db.ts

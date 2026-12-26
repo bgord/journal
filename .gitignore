@@ -3,7 +3,7 @@
 .env.staging
 .env.test
 fallow-viz.html
-infra/adapters/system/profile-avatars/
+infra/adapters/system/tmp/
 infra/build-info.json
 node_modules/
 output/

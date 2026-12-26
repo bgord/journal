@@ -10,7 +10,7 @@ type Dependencies = {
 };
 
 export function createTemporaryFile(Env: EnvironmentResultType, deps: Dependencies): bg.TemporaryFilePort {
-  const local = v.parse(tools.DirectoryPathAbsoluteSchema, `${__dirname}/profile-avatars`);
+  const local = v.parse(tools.DirectoryPathAbsoluteSchema, `${__dirname}/tmp`);
   const production = v.parse(tools.DirectoryPathAbsoluteSchema, `/var/www/${name}/infra/tmp-avatars`);
 
   return {
