@@ -3,7 +3,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { List } from "iconoir-react";
 import { Form } from "../../app/services/home-entry-list-form";
 import { ButtonClose, ListEmpty } from "../components";
-import { homeEntryHistoryRoute, homeRoute } from "../router";
+import { homeEntryHistoryRoute } from "../router";
 
 export function HomeEntryHistory() {
   const t = useTranslations();
@@ -11,11 +11,9 @@ export function HomeEntryHistory() {
   const { history } = homeEntryHistoryRoute.useLoaderData();
   const params = homeEntryHistoryRoute.useParams();
 
-  const builder = useToggle({ name: `entry-history-${params.entryId}` });
   const dialog = {
-    ...builder,
-    on: true,
-    disable: () => navigate({ to: homeRoute.to, search: Form.default }),
+    ...useToggle({ name: `entry-history-${params.entryId}`, defaultValue: true }),
+    disable: () => navigate({ to: "/", search: Form.default }),
   };
 
   return (

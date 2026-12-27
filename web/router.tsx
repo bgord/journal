@@ -40,7 +40,7 @@ export const rootRoute = createRootRouteWithContext<RouterContext>()({
 });
 
 export const homeRoute = createRoute({
-  path: "/",
+  id: "home",
   getParentRoute: () => rootRoute,
   component: HomePage,
   validateSearch: HomeEntryListForm.Form.validate,
@@ -48,9 +48,12 @@ export const homeRoute = createRoute({
   loader: async ({ context, deps }) => ({ entries: await Entry.getList(context.request, deps) }),
 });
 
+// A "/" route matches only the exact URL, so it cannot be the parent of the history route
+const homeIndexRoute = createRoute({ path: "/", getParentRoute: () => homeRoute });
+
 export const homeEntryHistoryRoute = createRoute({
   getParentRoute: () => homeRoute,
-  path: "entry/$entryId/history",
+  path: "/entry/$entryId/history",
   component: HomeEntryHistoryPage,
   loader: async ({ context, params }) => ({
     history: await Entry.getHistory(context.request, params.entryId),
@@ -89,7 +92,7 @@ export const sharedEntries = createRoute({
 });
 
 const routeTree = rootRoute.addChildren([
-  homeRoute.addChildren([homeEntryHistoryRoute]),
+  homeRoute.addChildren([homeIndexRoute, homeEntryHistoryRoute]),
   profileRoute,
   dashboardRoute,
   sharedEntries,

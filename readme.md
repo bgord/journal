@@ -441,6 +441,7 @@ infra/
 ├── config.ts
 ├── db.ts
 ├── e2e
+│   ├── home-entry-history.spec.ts
 │   ├── home.spec.ts
 │   └── playwright.config.ts
 ├── env.ts
