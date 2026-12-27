@@ -18,15 +18,17 @@ describe(`GET ${url}`, async () => {
     await testcases.assertAuthResponse(response);
   });
 
-  test("happy path - SseRegistry receives ALARM_GENERATED_EVENT from EventBus", async () => {
-    using sseRegistryEmit = spyOn(di.Tools.SseRegistry, "emit");
+  test("happy path - subscriber receives ALARM_GENERATED_EVENT", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValueOnce(mocks.auth);
+    const response = await server.request(url, { method: "GET" }, mocks.ip);
+    const reader = response.body!.pipeThrough(new TextDecoderStream()).getReader();
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
       di.Tools.EventBus.emit(mocks.GenericAlarmGeneratedEvent),
     );
+    const message = await reader.read();
+    await reader.cancel();
 
-    const identity = await di.Tools.HashContent.hash(mocks.userId);
-
-    expect(sseRegistryEmit).toHaveBeenCalledWith(identity.get(), mocks.GenericAlarmGeneratedEvent);
+    expect(message.value).toContain("event: ALARM_GENERATED_EVENT");
   });
 });
