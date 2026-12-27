@@ -1,6 +1,6 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import { eq } from "drizzle-orm";
+import { eq, isNotNull } from "drizzle-orm";
 import * as v from "valibot";
 import * as Auth from "+auth";
 import * as Emotions from "+emotions";
@@ -146,7 +146,9 @@ void (async function main() {
       console.log(`[✓] Alarm ${index + 1} created`);
     }
 
-    for (const counter of Array.from({ length: 20 }).map((_, i) => i + 1)) {
+    const entriesCount = 20;
+
+    for (const counter of Array.from({ length: entriesCount }).map((_, i) => i + 1)) {
       const situation = new Emotions.Entities.Situation(
         new Emotions.VO.SituationDescription(
           situationDescriptions[counter % situationDescriptions.length] as string,
@@ -238,6 +240,14 @@ void (async function main() {
     await di.Tools.EventStore.save(shareableLink.pullEvents());
 
     console.log("[✓] Shareable Link created");
+
+    // Events are projected in the background, a reaction completes the entry
+    const deadline = AbortSignal.timeout(tools.Duration.Seconds(5).ms);
+
+    while ((await db.$count(Schema.entries, isNotNull(Schema.entries.reactionType))) < entriesCount) {
+      deadline.throwIfAborted();
+      await Bun.sleep(tools.Duration.Ms(10).ms);
+    }
 
     process.exit(0);
   });
