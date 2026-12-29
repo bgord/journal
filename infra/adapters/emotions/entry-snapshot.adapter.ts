@@ -64,8 +64,8 @@ class EntrySnapshotDrizzle implements Emotions.Ports.EntrySnapshotPort {
       lte(Schema.entries.startedAt, dateRange.getEnd().ms),
     ];
 
-    if (query !== "") {
-      const pattern = `%${query}%`;
+    for (const word of new Set(query.split(/\s+/).filter(Boolean))) {
+      const pattern = `%${word}%`;
 
       const clauses: ReadonlyArray<SQL> = [
         Schema.entries.situationDescription,
