@@ -434,9 +434,7 @@ infra/
 │       ├── sleeper.adapter.ts
 │       ├── temporary-file.adapter.ts
 │       ├── timekeeper.adapter.ts
-│       ├── timeout-runner.adapter.ts
-│       └── tmp
-│           └── 6369b955-f400-495d-a04f-15a05b7ff633.webp
+│       └── timeout-runner.adapter.ts
 ├── bootstrap.ts
 ├── config.ts
 ├── db.ts
