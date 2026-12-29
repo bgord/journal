@@ -1,4 +1,3 @@
-// fallow-ignore-file unused-class-member
 import type * as bg from "@bgord/bun";
 import { pdf } from "tinypdf";
 

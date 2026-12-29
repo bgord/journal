@@ -1,4 +1,4 @@
-// fallow-ignore-file circular-dependencies
+// fallow-ignore-file circular-dependency
 import * as bg from "@bgord/ui";
 import { createRootRouteWithContext, createRoute, Router, redirect } from "@tanstack/react-router";
 import * as HomeEntryListForm from "../app/services/home-entry-list-form";
