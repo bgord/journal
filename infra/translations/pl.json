@@ -194,6 +194,7 @@
   "profile.avatar.upload.cta.loading": "Wysyłanie...",
   "profile.avatar.upload.error": "Nie udało się wysłać, spróbuj jeszcze raz",
   "profile.change_language.en.value": "Angielski",
+  "profile.change_language.error": "Nie udało się zmienić języka",
   "profile.change_language.header": "Zmiana języka",
   "profile.change_language.pl.value": "Polski",
   "profile.delete_account.input.placeholder": "delete",
