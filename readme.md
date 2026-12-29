@@ -441,6 +441,7 @@ infra/
 ├── e2e
 │   ├── home-entry-history.spec.ts
 │   ├── home.spec.ts
+│   ├── login.spec.ts
 │   └── playwright.config.ts
 ├── env.ts
 ├── projections
